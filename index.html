@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUHSI Result Verification — 2023/2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g:    #00A651;
+  --gd:   #006f37;
+  --gl:   #e8f7ee;
+  --gm:   #a8dfc0;
+  --ink:  #0c1c12;
+  --soft: #3b5244;
+  --mute: #7a9d88;
+  --bg:   #f4f8f5;
+  --wh:   #ffffff;
+  --bdr:  #c6e4d2;
+  --err:  #c0392b;
+  --erl:  #fdf0ef;
+  --erm:  #e8a09a;
+  --wrn:  #d68910;
+  --wrl:  #fef9ec;
+  --r: 12px; --rs: 7px;
+  --sh: 0 2px 18px rgba(0,100,50,.07);
+  --shl: 0 8px 40px rgba(0,100,50,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:80px}
+
+/* ── HEADER ── */
+.hdr{background:var(--gd);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,60,20,.25)}
+.hdr-in{max-width:820px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.hdr-logo{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hdr-txt h1{font-size:14px;font-weight:700}
+.hdr-txt p{font-size:11px;opacity:.8;margin-top:1px}
+.hdr-prog{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hdr-prog span{font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.prog-ring{width:36px;height:36px;transform:rotate(-90deg)}
+.prog-ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+.prog-bg{stroke:rgba(255,255,255,.2)}
+.prog-fill{stroke:#fff;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--gd) 0%,var(--g) 100%);color:#fff;padding:44px 24px 40px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px}
+.hero h2{font-size:28px;font-weight:800;line-height:1.2}
+.hero p{font-size:14px;opacity:.88;margin-top:10px;line-height:1.65;max-width:520px;margin-inline:auto}
+.steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.step{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:9px 14px;font-size:12px;display:flex;align-items:center;gap:7px}
+.step-n{background:#fff;color:var(--gd);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+
+/* ── WRAP ── */
+.wrap{max-width:820px;margin:28px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:22px}
+
+/* ── CARD ── */
+.card{background:var(--wh);border:1px solid var(--bdr);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.card-hd{background:var(--gl);border-bottom:1px solid var(--bdr);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.card-ico{width:34px;height:34px;border-radius:9px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-hd h2{font-size:14px;font-weight:700;color:var(--gd)}
+.card-hd p{font-size:12px;color:var(--mute);margin-top:1px}
+.card-bd{padding:22px}
+
+/* ── FIELDS ── */
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:600;color:var(--soft)}
+.fld input,.fld select,.fld textarea{
+  width:100%;padding:11px 13px;
+  border:1.5px solid var(--bdr);border-radius:var(--rs);
+  font-family:'Sora',sans-serif;font-size:14px;color:var(--ink);
+  background:var(--wh);outline:none;
+  transition:border-color .17s,box-shadow .17s;
+}
+.fld input:focus,.fld select:focus,.fld textarea:focus{
+  border-color:var(--g);box-shadow:0 0 0 3px rgba(0,166,81,.11);
+}
+.fld textarea{resize:vertical;min-height:76px}
+.fld .hint{font-size:11.5px;color:var(--mute)}
+.fld input.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+.req{color:var(--err)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:580px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.g3,.g4{grid-template-columns:1fr}}
+.divider{height:1px;background:var(--bdr);margin:18px 0}
+.sub{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--gd);margin-bottom:14px;padding-bottom:7px;border-bottom:2px solid var(--gl)}
+
+/* ── SEMESTER TABS ── */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 20px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--bdr);background:var(--wh);color:var(--soft);transition:all .15s}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 2px 10px rgba(0,166,81,.28)}
+
+/* ── OVERALL STATUS ── */
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios input[type=radio]{display:none}
+.radios input[type=radio]+label{
+  padding:8px 16px;border-radius:99px;border:1.5px solid var(--bdr);
+  font-size:13px;font-weight:500;cursor:pointer;color:var(--soft);
+  transition:all .15s;user-select:none;
+}
+.radios input[type=radio]:checked+label.ok{background:var(--g);color:#fff;border-color:var(--g)}
+.radios input[type=radio]:checked+label.warn{background:var(--wrn);color:#fff;border-color:var(--wrn)}
+.radios input[type=radio]:checked+label.bad{background:var(--err);color:#fff;border-color:var(--err)}
+
+/* ── GPA CARDS ── */
+.gpa-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:480px){.gpa-row{grid-template-columns:1fr 1fr}}
+.gpa-c{background:var(--gl);border:1px solid var(--gm);border-radius:var(--rs);padding:13px;text-align:center}
+.gpa-c label{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;font-weight:600}
+.gpa-c input{width:100%;text-align:center;font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--gd);border:1.5px solid var(--gm);border-radius:6px;padding:8px 4px;background:#fff;outline:none}
+.gpa-c input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,166,81,.11)}
+.gpa-c.diff{background:var(--erl);border-color:var(--erm)}
+.gpa-c.diff label{color:var(--err)}
+.gpa-c.diff input{border-color:var(--erm);color:var(--err)}
+
+/* ── COURSE TABLE ── */
+.course-hidden{display:none}
+.course-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.course-tbl thead th{background:var(--gl);color:var(--gd);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:9px 10px;border:1px solid var(--bdr);text-align:left}
+.course-tbl tbody tr{border-bottom:1px solid var(--bdr)}
+.course-tbl tbody tr:hover{background:#fafffe}
+.course-tbl tbody tr.flagged-row{background:var(--erl)}
+.course-tbl td{padding:8px 10px;border:1px solid var(--bdr);vertical-align:middle}
+.course-tbl td input,.course-tbl td select{
+  width:100%;padding:7px 9px;border:1.5px solid var(--bdr);border-radius:5px;
+  font-family:'Sora',sans-serif;font-size:13px;color:var(--ink);background:#fff;outline:none;
+}
+.course-tbl td input:focus,.course-tbl td select:focus{border-color:var(--g);box-shadow:0 0 0 2px rgba(0,166,81,.1)}
+.course-tbl td input.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.tbl-code{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--gd);white-space:nowrap}
+.tbl-title{color:var(--soft);font-size:12px}
+.flag-cell{text-align:center}
+.flag-cell button{background:none;border:1.5px solid var(--bdr);border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;color:var(--mute);transition:all .15s;white-space:nowrap}
+.flag-cell button:hover{border-color:var(--err);color:var(--err)}
+.flag-cell button.on{background:var(--err);color:#fff;border-color:var(--err)}
+.discrepancy-row{display:none}
+.discrepancy-row.show td{padding:8px 10px;background:var(--erl);border:1px solid var(--erm)}
+.discrepancy-row textarea{width:100%;border:1.5px solid var(--erm);border-radius:5px;font-family:'Sora',sans-serif;font-size:13px;padding:8px 10px;min-height:58px;resize:vertical;outline:none;background:#fff}
+.discrepancy-row textarea:focus{border-color:var(--err);box-shadow:0 0 0 2px rgba(192,57,43,.1)}
+
+/* ── OTHER SESSION PANEL ── */
+.other-session-row{display:none}
+.other-session-row.show td{padding:10px 12px;background:#fffbea;border:1px solid #f0d060}
+.other-session-row h4{font-size:12px;font-weight:800;color:#7a5c00;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.other-session-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.other-session-grid{grid-template-columns:1fr 1fr}}
+.other-session-grid .fld label{font-size:11.5px}
+.other-session-grid .fld input,.other-session-grid .fld select{padding:7px 9px;font-size:13px;border-color:#f0d060}
+.other-session-grid .fld input:focus,.other-session-grid .fld select:focus{border-color:var(--wrn);box-shadow:0 0 0 2px rgba(214,137,16,.12)}
+.discrepancy-row label{font-size:12px;color:var(--err);font-weight:700;display:block;margin-bottom:5px}
+
+/* ── FREE-ENTRY (300/400) ── */
+.add-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px dashed var(--gm);border-radius:var(--rs);background:var(--gl);color:var(--gd);font-family:'Sora',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;width:100%;justify-content:center;margin-top:6px}
+.add-btn:hover{background:var(--gm);border-color:var(--g)}
+.free-row{display:grid;grid-template-columns:90px 1fr 70px 90px 90px 90px 40px;gap:8px;align-items:end;margin-bottom:8px;padding:10px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--rs)}
+.free-row.flagged-free{background:var(--erl);border-color:var(--erm)}
+@media(max-width:640px){.free-row{grid-template-columns:1fr 1fr;gap:8px}}
+.free-row .fld label{font-size:11px}
+.free-row .fld input,.free-row .fld select{padding:8px 9px;font-size:13px}
+.del-btn{background:none;border:1.5px solid var(--erm);border-radius:6px;width:34px;height:34px;color:var(--err);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.del-btn:hover{background:var(--err);color:#fff}
+
+/* ── SUBMIT ── */
+.sub-area{text-align:center;padding:28px 20px}
+.sub-btn{background:var(--g);color:#fff;border:none;border-radius:var(--r);padding:17px 52px;font-family:'Sora',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 4px 24px rgba(0,166,81,.32);letter-spacing:.01em}
+.sub-btn:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,166,81,.42)}
+.sub-btn:active{transform:translateY(0)}
+.sub-note{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* ── SUCCESS ── */
+#done{display:none;text-align:center;padding:52px 28px}
+#done .ico{font-size:56px;margin-bottom:18px}
+#done h2{font-size:24px;font-weight:800;color:var(--gd)}
+#done p{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.65}
+.ref{display:inline-block;margin-top:22px;background:var(--gl);border:1px solid var(--gm);border-radius:9px;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--gd);letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-logo">🎓</div>
+    <div class="hdr-txt">
+      <h1>Federal University of Health Sciences, Ila-Orangun</h1>
+      <p>EduPortal · Result Verification and Correction</p>
+    </div>
+    <div class="hdr-prog">
+      <span id="pctTxt">0%</span>
+      <svg class="prog-ring" width="36" height="36" viewBox="0 0 36 36">
+        <circle class="prog-bg" cx="18" cy="18" r="15.9"/>
+        <circle class="prog-fill" id="progFill" cx="18" cy="18" r="15.9" pathLength="100"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">📋 Result Verification Exercise</div>
+  <h2>Tell us what your results should be</h2>
+  <p>We discovered issues with the EduPortal result upload. Compare the official PDF mark sheet / new portal with what was on the old portal, and report every discrepancy below.</p>
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span> Find your name in the PDF</div>
+    <div class="step"><span class="step-n">2</span> Fill in values per course</div>
+    <div class="step"><span class="step-n">3</span> Flag &amp; describe portal errors</div>
+    <div class="step"><span class="step-n">4</span> Submit &amp; save your reference code</div>
+  </div>
+</div>
+
+<div class="wrap">
+<form id="frm" novalidate>
+
+<!-- ══════════ SECTION 1: STUDENT INFO ══════════ -->
+<div class="card">
+  <div class="card-hd"><div class="card-ico">👤</div><div><h2>Section 1 — Student Information</h2><p>Your personal and academic details</p></div></div>
+  <div class="card-bd">
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <div class="g2">
+        <div class="fld">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="full_name" placeholder="As on your student ID" required>
+        </div>
+        <div class="fld">
+          <label>Matric Number <span class="req">*</span></label>
+          <input type="text" name="matric_no" class="mono" placeholder="e.g. 23/PHM/001" required>
+          <span class="hint">Exactly as shown in the PDF mark sheet</span>
+        </div>
+      </div>
+
+      <div class="g3">
+        <div class="fld">
+          <label>Level <span class="req">*</span></label>
+          <select name="level" id="levelSel" required onchange="onLevelChange()">
+            <option value="">— Select —</option>
+            <option value="100">100 Level</option>
+            <option value="200">200 Level</option>
+            <option value="300">300 Level</option>
+            <option value="400">400 Level</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Department <span class="req">*</span></label>
+          <select name="department" required>
+            <option value="">— Select —</option>
+            <option>Medicine and Surgery (MBBS)</option>
+            <option>Nursing Science</option>
+            <option>Physiotherapy</option>
+            <option>Prosthetics and Orthotics</option>
+            <option>Environmental Health Science</option>
+            <option>Medical Laboratory Science</option>
+            <option>Audiology</option>
+            <option>Nutrition and Dietetics</option>
+            <option>Biochemistry</option>
+            <option>Microbiology</option>
+            <option>Pharmacology</option>
+            <option>Biotechnology and Molecular Biology</option>
+            <option>Information Technology and Health Informatics</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="08XXXXXXXXX">
+          <span class="hint">Optional, for follow-up</span>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" name="email" placeholder="your.email@example.com" required>
+        <span class="hint">A confirmation copy will be sent here</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SECTION 2: FIRST SEMESTER ══════════ -->
+<div class="card">
+  <div class="card-hd"><div class="card-ico">📗</div><div><h2>Section 2 — First Semester Results</h2><p>What the official PDF mark sheet shows for First Semester</p></div></div>
+  <div class="card-bd">
+
+    <p class="sub">Overall Portal Accuracy — First Semester</p>
+    <div class="fld" style="margin-bottom:20px">
+      <label>How accurate are your First Semester results on the portal? <span class="req">*</span></label>
+      <div class="radios">
+        <input type="radio" id="s1ok" name="s1_status" value="All Correct"><label for="s1ok" class="ok">✅ All Correct</label>
+        <input type="radio" id="s1wn" name="s1_status" value="Some Issues"><label for="s1wn" class="warn">⚠️ Some Issues</label>
+        <input type="radio" id="s1bd" name="s1_status" value="Many Errors"><label for="s1bd" class="bad">❌ Many Errors</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ── Pre-filled course tables (100 & 200 level) ── -->
+    <div id="s1-prefilled" class="course-hidden">
+      <p class="sub">Course-by-Course Comparison</p>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:14px">For each course: enter the score & grade from the <strong>PDF / New Portal</strong>, then what the <strong>Old Portal</strong> showed. Use the <strong>Status</strong> column to flag issues or mark courses taken in another session.</p>
+      <div style="overflow-x:auto">
+        <table class="course-tbl" id="s1-tbl">
+          <thead>
+            <tr>
+              <th style="width:90px">Code</th>
+              <th>Course Title</th>
+              <th style="width:56px">Units</th>
+              <th style="width:88px">New Portal Score</th>
+              <th style="width:80px">New Portal Grade</th>
+              <th style="width:98px">Old Portal Score</th>
+              <th style="width:98px">Old Portal Grade</th>
+              <th style="width:80px">Status</th>
+            </tr>
+          </thead>
+          <tbody id="s1-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Free entry (300 / 400 level) ── -->
+    <div id="s1-free" class="course-hidden">
+      <p class="sub">Course-by-Course Comparison</p>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:14px">Enter each course from your First Semester result. Add a row for every course registered.</p>
+      <div id="s1-free-rows"></div>
+      <button type="button" class="add-btn" onclick="addFreeRow('s1-free-rows','s1')">＋ Add Course Row</button>
+    </div>
+
+    <div class="fld" style="margin-top:14px">
+      <label>Any other First Semester issues? (optional)</label>
+      <textarea name="s1_other" placeholder="e.g. Missing courses, wrong matric number, wrong level shown, wrong course code…"></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ SECTION 3: SECOND SEMESTER ══════════ -->
+<div class="card">
+  <div class="card-hd"><div class="card-ico">📘</div><div><h2>Section 3 — Second Semester Results</h2><p>What the official PDF mark sheet shows for Second Semester</p></div></div>
+  <div class="card-bd">
+
+    <p class="sub">Overall Portal Accuracy — Second Semester</p>
+    <div class="fld" style="margin-bottom:20px">
+      <label>How accurate are your Second Semester results on the portal?</label>
+      <div class="radios">
+        <input type="radio" id="s2ok" name="s2_status" value="All Correct"><label for="s2ok" class="ok">✅ All Correct</label>
+        <input type="radio" id="s2wn" name="s2_status" value="Some Issues"><label for="s2wn" class="warn">⚠️ Some Issues</label>
+        <input type="radio" id="s2bd" name="s2_status" value="Many Errors"><label for="s2bd" class="bad">❌ Many Errors</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="s2-prefilled" class="course-hidden">
+      <p class="sub">Course-by-Course Comparison</p>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:14px">For each course: enter the score & grade from the <strong>PDF / New Portal</strong>, then what the <strong>Old Portal</strong> showed. Use the <strong>Status</strong> column to flag issues or mark courses taken in another session.</p>
+      <div style="overflow-x:auto">
+        <table class="course-tbl" id="s2-tbl">
+          <thead>
+            <tr>
+              <th style="width:90px">Code</th>
+              <th>Course Title</th>
+              <th style="width:56px">Units</th>
+              <th style="width:88px">New Portal Score</th>
+              <th style="width:80px">New Portal Grade</th>
+              <th style="width:98px">Old Portal Score</th>
+              <th style="width:98px">Old Portal Grade</th>
+              <th style="width:80px">Status</th>
+            </tr>
+          </thead>
+          <tbody id="s2-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="s2-free" class="course-hidden">
+      <p class="sub">Course-by-Course Comparison</p>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:14px">Enter each course from your Second Semester result.</p>
+      <div id="s2-free-rows"></div>
+      <button type="button" class="add-btn" onclick="addFreeRow('s2-free-rows','s2')">＋ Add Course Row</button>
+    </div>
+
+    <div class="fld" style="margin-top:14px">
+      <label>Any other Second Semester issues? (optional)</label>
+      <textarea name="s2_other" placeholder="Describe any issues not captured in the table above…"></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ SECTION 4: SCORE ISSUES & WRAP-UP ══════════ -->
+<div class="card">
+  <div class="card-hd"><div class="card-ico">📊</div><div><h2>Section 4 — Score Issues & Wrap-Up</h2><p>Highlight specific score problems and give us your overall assessment</p></div></div>
+  <div class="card-bd">
+
+    <p class="sub">Courses with Completely Wrong or Missing Raw Scores</p>
+    <p style="font-size:13px;color:var(--mute);margin-bottom:16px">
+      If any course has a score on the old portal that is <strong>significantly different</strong> from the new portal or PDF — or is missing entirely — list it here for quick reference. This helps the registry team prioritise corrections without having to scan every row above.
+    </p>
+
+    <div id="score-issue-rows"></div>
+    <button type="button" class="add-btn" onclick="addScoreIssueRow()">＋ Add a Score Issue</button>
+
+    <div class="divider"></div>
+
+    <div class="g2">
+      <div class="fld">
+        <label>Overall severity of your portal issues <span class="req">*</span></label>
+        <select name="severity" required>
+          <option value="">— Select —</option>
+          <option value="None">No issues — everything matches</option>
+          <option value="Minor">Minor — 1–2 small score errors</option>
+          <option value="Moderate">Moderate — several wrong courses or scores</option>
+          <option value="Severe">Severe — most results are wrong or missing</option>
+          <option value="Total">Total — nothing on old portal matches the PDF</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Have you contacted the registry already?</label>
+        <select name="registry_contact">
+          <option value="">— Select —</option>
+          <option value="No">No — first time reporting</option>
+          <option value="Yes">Yes — but issue not resolved</option>
+          <option value="Yes-resolved">Yes — and it was resolved</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fld" style="margin-top:14px">
+      <label>General Comments / Anything else to report</label>
+      <textarea name="general_comments" style="min-height:90px"
+        placeholder="Wrong name spelling, wrong level, missing entire semester, wrong matric number on portal, wrong course codes listed, etc."></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ SECTION 5: OTHER SESSION COURSES ══════════ -->
+<div class="card">
+  <div class="card-hd">
+    <div class="card-ico">📅</div>
+    <div>
+      <h2>Section 5 — Courses Taken in Another Session</h2>
+    </div>
+  </div>
+  <div class="card-bd">
+
+    <div style="background:var(--wrl);border:1px solid #f0d060;border-radius:var(--rs);padding:13px 16px;margin-bottom:20px;font-size:13px;color:#6b4c00;line-height:1.6">
+      <strong>When to use this section:</strong> If you registered for a course in a <em>previous session</em> (e.g. 2022/2023 or earlier) as a carryover or elective, and that course is not appearing correctly on either portal — list it here. You should <strong>also</strong> mark it as <em>📅 Other Session</em> in the course table above.
+    </div>
+
+    <div class="fld" style="margin-bottom:20px">
+      <label>Do you have any courses taken in a different academic session? <span class="req">*</span></label>
+      <div class="radios">
+        <input type="radio" id="os-yes" name="has_other_session" value="Yes" onchange="toggleOtherSession()">
+        <label for="os-yes" class="warn">Yes — I have other-session courses</label>
+        <input type="radio" id="os-no"  name="has_other_session" value="No"  onchange="toggleOtherSession()">
+        <label for="os-no"  class="ok">None</label>
+      </div>
+    </div>
+
+    <!-- Expandable other-session entry area -->
+    <div id="other-session-entries" style="display:none">
+      <div class="divider"></div>
+      <p class="sub">Other-Session Course Details</p>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:16px">
+        Add one row per course. Include every course taken outside 2023/2024 that should appear on your transcript.
+      </p>
+      <div id="os-rows"></div>
+      <button type="button" class="add-btn" onclick="addOsRow()">＋ Add Another Course</button>
+
+      <div class="divider"></div>
+
+      <div class="fld">
+        <label>Overall notes about your other-session courses (optional)</label>
+        <textarea name="other_session_summary"
+          placeholder="e.g. I had 3 carryover courses from 2022/2023 First Semester. Two were cleared but one (PCH201) still shows as NR on both portals. I passed it with a C in that session."
+          style="min-height:90px"></textarea>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ DECLARATION ══════════ -->
+<div class="card">
+  <div class="card-bd">
+    <div style="display:flex;align-items:flex-start;gap:13px">
+      <input type="checkbox" id="decl" name="declaration" required style="width:18px;height:18px;margin-top:3px;accent-color:var(--g);flex-shrink:0">
+      <label for="decl" style="font-size:13.5px;line-height:1.65;color:var(--soft);cursor:pointer">
+        I confirm that all information entered in this form accurately reflects what appears in the official previous result issued by FUHSI, and what is currently displayed on the EduPortal. I understand that submitting false information may delay corrections.
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT -->
+<div class="sub-area">
+  <button type="submit" class="sub-btn">Submit My Verification →</button>
+  <p class="sub-note">Your response is confidential. One submission per student. Save your reference code after submitting.</p>
+</div>
+
+</form>
+
+<!-- SUCCESS -->
+<div id="done" class="card">
+  <div class="ico">✅</div>
+  <h2>Submission Received!</h2>
+  <p>Thank you. Your result verification has been logged successfully.<br>The registry team will review your submission and contact you if needed.</p>
+  <div class="ref" id="refEl">—</div>
+  <p style="margin-top:16px;font-size:13px">Please screenshot or write down your reference code above.<br>You will need it for any follow-up with the registry.</p>
+</div>
+
+</div><!-- /.wrap -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  COURSE DATA — 100L & 200L
+// ═══════════════════════════════════════════════════════
+const COURSES = {
+  '100-s1': [
+    {code:'BIO101',title:'General Biology I',units:2},
+    {code:'BIO107',title:'General Biology Practical I',units:1},
+    {code:'BMS101',title:'Life-Saving Techniques',units:2},
+    {code:'CHM101',title:'General Chemistry I',units:2},
+    {code:'CHM107',title:'General Chemistry Practical I',units:1},
+    {code:'COS101',title:'Introduction to Computer Science',units:3},
+    {code:'GST111',title:'Communication in English',units:2},
+    {code:'GST113',title:'Fundamentals of Information Literacy',units:0},
+    {code:'MTH101',title:'Elementary Mathematics I',units:2},
+    {code:'PHY101',title:'General Physics I',units:2},
+    {code:'PHY107',title:'General Physics Practical I',units:1},
+  ],
+  '100-s2': [
+    {code:'BIO102',title:'General Biology II',units:2},
+    {code:'BIO108',title:'General Biology Practical II',units:1},
+    {code:'CHM102',title:'General Chemistry II',units:2},
+    {code:'CHM108',title:'General Chemistry Practical II',units:1},
+    {code:'GST112',title:'Nigerian Peoples and Culture',units:2},
+    {code:'MTH102',title:'Elementary Mathematics II',units:2},
+    {code:'PHA102',title:'Pharmaceutical Inorganic Chemistry',units:2},
+    {code:'PHY102',title:'General Physics II',units:2},
+    {code:'PHY108',title:'General Physics Practical II',units:1},
+  ],
+  '200-s1': [
+    {code:'ANA213',title:'Anatomy of the Limbs',units:2},
+    {code:'BCH221',title:'General Medical Biochemistry I',units:2},
+    {code:'ENT211',title:'Entrepreneurial Studies I',units:2},
+    {code:'PCH201',title:'Pharmaceutical Inorganic Chemistry',units:2},
+    {code:'PHA201',title:'Anatomical Basis for Drug Actions & Introductory Pharmacology',units:2},
+    {code:'PHE205',title:'Introduction to Biostatistics for Pharmacology',units:2},
+    {code:'PIO205',title:'Introductory Physiology and Blood',units:2},
+    {code:'PIO209',title:'Neurophysiology I',units:2},
+    {code:'PIO211',title:'Physiology Practical I',units:1},
+  ],
+  '200-s2': [
+    {code:'ANA210',title:'Neuroanatomy for Allied Health Sciences',units:2},
+    {code:'BCH222',title:'General Medical Biochemistry II',units:2},
+    {code:'GNS212',title:'Logic, Philosophy and Human Existence',units:2},
+    {code:'PCH202',title:'Pharmaceutical Physical Chemistry',units:2},
+    {code:'PHA298',title:'Student Work Experience Programme (SWEP)',units:2},
+    {code:'PIO208',title:'Respiratory and Cardiovascular Physiology',units:2},
+    {code:'PIO210',title:'Gastrointestinal and Renal Physiology',units:2},
+    {code:'PIO212',title:'Endocrinology and Reproductive Physiology',units:2},
+    {code:'PIO214',title:'Neurophysiology II',units:2},
+    {code:'PIO216',title:'Physiology Practical II',units:1},
+  ],
+};
+
+const GRADES = ['A','B','C','D','E','F','AR','NR','I','S','R'];
+const gradeOpts = `<option value="">—</option>${GRADES.map(g=>`<option>${g}</option>`).join('')}`;
+
+// ═══════════════════════════════════════════════════════
+//  BUILD COURSE TABLE ROWS
+// ═══════════════════════════════════════════════════════
+function buildRows(tbodyId, key) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  (COURSES[key] || []).forEach((c, i) => {
+    const id = `${key}r${i}`;
+
+    // ── main data row ──
+    const main = document.createElement('tr');
+    main.id = `tr-${id}`;
+    main.innerHTML = `
+      <td class="tbl-code">${c.code}</td>
+      <td class="tbl-title">${c.title}</td>
+      <td style="text-align:center">${c.units}</td>
+      <td><input type="number" name="${id}_np_score" placeholder="0–100" min="0" max="100" class="mono" oninput="autoGrade('${id}','np')"></td>
+      <td><select name="${id}_np_grade">${gradeOpts}</select></td>
+      <td><input type="number" name="${id}_op_score" placeholder="0–100" min="0" max="100" class="mono" oninput="autoGrade('${id}','op')"></td>
+      <td><select name="${id}_op_grade">${gradeOpts}</select></td>
+      <td class="flag-cell">
+        <select name="${id}_status" id="stat-${id}" onchange="onStatusChange('${id}','${c.code}')">
+          <option value="">— OK —</option>
+          <option value="discrepancy">🚩 Discrepancy</option>
+          <option value="other_session">📅 Other Session</option>
+          <option value="missing">❌ Missing</option>
+          <option value="not_registered">⚠️ Not Registered</option>
+        </select>
+      </td>`;
+    tbody.appendChild(main);
+
+    // ── discrepancy note row ──
+    const discRow = document.createElement('tr');
+    discRow.className = 'discrepancy-row';
+    discRow.id = `disc-${id}`;
+    discRow.innerHTML = `<td colspan="8">
+      <label>📝 Describe the discrepancy for <strong>${c.code}</strong> — what exactly is wrong on the old portal?</label>
+      <textarea name="${id}_disc_note" placeholder="e.g. Old portal shows 24F but new portal/PDF shows 74A. Course is missing entirely. Grade shown as NR but should be B."></textarea>
+    </td>`;
+    tbody.appendChild(discRow);
+
+    // ── other session row ──
+    const sessRow = document.createElement('tr');
+    sessRow.className = 'other-session-row';
+    sessRow.id = `sess-${id}`;
+    sessRow.innerHTML = `<td colspan="8">
+      <h4>📅 Course Taken in Another Session — ${c.code}</h4>
+      <div class="other-session-grid">
+        <div class="fld"><label>Academic Session</label><input type="text" name="${id}_sess_year" placeholder="e.g. 2022/2023" class="mono"></div>
+        <div class="fld"><label>Semester</label>
+          <select name="${id}_sess_sem">
+            <option value="">— Select —</option>
+            <option>First Semester</option>
+            <option>Second Semester</option>
+          </select>
+        </div>
+        <div class="fld"><label>Score Obtained</label><input type="number" name="${id}_sess_score" placeholder="0–100" min="0" max="100" class="mono"></div>
+        <div class="fld"><label>Grade Obtained</label><select name="${id}_sess_grade">${gradeOpts}</select></div>
+      </div>
+      <div class="fld" style="margin-top:10px">
+        <label>Additional notes (optional)</label>
+        <input type="text" name="${id}_sess_note" placeholder="e.g. Carryover from 2022/2023, result not yet captured on either portal">
+      </div>
+    </td>`;
+    tbody.appendChild(sessRow);
+  });
+}
+
+function autoGrade(id, src) {
+  const scoreEl = document.querySelector(`[name="${id}_${src}_score"]`);
+  const gradeEl = document.querySelector(`[name="${id}_${src}_grade"]`);
+  if (!scoreEl || !gradeEl) return;
+  const v = parseInt(scoreEl.value);
+  if (isNaN(v)) return;
+  let g = v>=70?'A':v>=60?'B':v>=50?'C':v>=45?'D':v>=40?'E':'F';
+  gradeEl.value = g;
+}
+
+function onStatusChange(id, code) {
+  const val  = document.getElementById(`stat-${id}`).value;
+  const disc = document.getElementById(`disc-${id}`);
+  const sess = document.getElementById(`sess-${id}`);
+  const tr   = document.getElementById(`tr-${id}`);
+
+  disc.classList.toggle('show',  val === 'discrepancy' || val === 'missing');
+  sess.classList.toggle('show',  val === 'other_session');
+  tr.classList.toggle('flagged-row', val !== '' && val !== 'not_registered');
+}
+
+// ═══════════════════════════════════════════════════════
+//  FREE-ENTRY ROWS (300 / 400 Level)
+// ═══════════════════════════════════════════════════════
+let freeCounters = {s1:0, s2:0};
+
+function addFreeRow(containerId, sem) {
+  const n = ++freeCounters[sem];
+  const id = `${sem}f${n}`;
+  const div = document.createElement('div');
+  div.className = 'free-row';
+  div.id = `free-${id}`;
+  div.innerHTML = `
+    <div class="fld"><label>Course Code</label><input type="text" name="${id}_code" placeholder="e.g. PCH301" class="mono"></div>
+    <div class="fld"><label>Course Title</label><input type="text" name="${id}_title" placeholder="Course name"></div>
+    <div class="fld"><label>Units</label><input type="number" name="${id}_units" placeholder="2" min="0" max="6"></div>
+    <div class="fld"><label>New Portal Score</label><input type="number" name="${id}_np_score" placeholder="0–100" min="0" max="100" class="mono"></div>
+    <div class="fld"><label>Old Portal Score</label><input type="number" name="${id}_op_score" placeholder="0–100" min="0" max="100" class="mono"></div>
+    <div class="fld"><label>Issue / Note</label><input type="text" name="${id}_note" placeholder="Describe discrepancy or session info"></div>
+    <button type="button" class="del-btn" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById(containerId).appendChild(div);
+}
+
+// ═══════════════════════════════════════════════════════
+//  SECTION 5 — OTHER SESSION
+// ═══════════════════════════════════════════════════════
+let osCount = 0;
+
+function toggleOtherSession() {
+  const yes = document.getElementById('os-yes').checked;
+  const area = document.getElementById('other-session-entries');
+  area.style.display = yes ? 'block' : 'none';
+  // Seed one row on first open
+  if (yes && !document.getElementById('os-rows').children.length) {
+    addOsRow();
+  }
+}
+
+function addOsRow() {
+  const n = ++osCount;
+  const id = `os${n}`;
+  const wrap = document.createElement('div');
+  wrap.id = `osrow-${id}`;
+  wrap.style.cssText = 'background:var(--wrl);border:1px solid #f0d060;border-radius:var(--rs);padding:14px;margin-bottom:12px;position:relative';
+  wrap.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <span style="font-size:12px;font-weight:800;color:#7a5c00;text-transform:uppercase;letter-spacing:.07em">Course ${n}</span>
+      <button type="button" class="del-btn" onclick="document.getElementById('osrow-${id}').remove()" style="position:static">✕</button>
+    </div>
+    <div class="other-session-grid" style="margin-bottom:12px">
+      <div class="fld"><label>Course Code <span class="req">*</span></label><input type="text" name="${id}_code" placeholder="e.g. PCH201" class="mono"></div>
+      <div class="fld"><label>Course Title</label><input type="text" name="${id}_title" placeholder="Course name"></div>
+      <div class="fld"><label>Units</label><input type="number" name="${id}_units" placeholder="2" min="0" max="6"></div>
+      <div class="fld"><label>Academic Session <span class="req">*</span></label><input type="text" name="${id}_session" placeholder="e.g. 2022/2023" class="mono"></div>
+    </div>
+    <div class="other-session-grid" style="margin-bottom:12px">
+      <div class="fld">
+        <label>Semester Taken <span class="req">*</span></label>
+        <select name="${id}_semester">
+          <option value="">— Select —</option>
+          <option>First Semester</option>
+          <option>Second Semester</option>
+        </select>
+      </div>
+      <div class="fld"><label>Score Obtained</label><input type="number" name="${id}_score" placeholder="0–100" min="0" max="100" class="mono"></div>
+      <div class="fld">
+        <label>Grade Obtained</label>
+        <select name="${id}_grade">${gradeOpts}</select>
+      </div>
+      <div class="fld">
+        <label>Portal Status</label>
+        <select name="${id}_portal_status">
+          <option value="">— Select —</option>
+          <option value="missing_both">Missing on both portals</option>
+          <option value="missing_new">Missing on new portal only</option>
+          <option value="missing_old">Missing on old portal only</option>
+          <option value="wrong_score">Wrong score shown</option>
+          <option value="wrong_grade">Wrong grade shown</option>
+          <option value="nr_shown">Shown as NR</option>
+          <option value="other">Other issue</option>
+        </select>
+      </div>
+    </div>
+    <div class="fld">
+      <label>Describe the issue with this course</label>
+      <input type="text" name="${id}_note"
+        placeholder="e.g. Carryover from 2022/2023. Passed with C (54) but shows NR on both portals. Have exam slip as evidence.">
+    </div>`;
+  document.getElementById('os-rows').appendChild(wrap);
+}
+
+// ═══════════════════════════════════════════════════════
+//  SECTION 4 — SCORE ISSUE QUICK-LIST
+// ═══════════════════════════════════════════════════════
+let siCount = 0;
+
+function addScoreIssueRow() {
+  const n = ++siCount;
+  const id = `si${n}`;
+  const wrap = document.createElement('div');
+  wrap.id = `sirow-${id}`;
+  wrap.style.cssText = 'display:grid;grid-template-columns:100px 1fr 90px 90px 90px 90px 36px;gap:8px;align-items:end;margin-bottom:10px;padding:12px;background:var(--erl);border:1px solid var(--erm);border-radius:var(--rs)';
+  wrap.innerHTML = `
+    <div class="fld"><label style="font-size:11px">Course Code</label><input type="text" name="${id}_code" placeholder="BIO101" class="mono"></div>
+    <div class="fld"><label style="font-size:11px">Course Title</label><input type="text" name="${id}_title" placeholder="Course name (optional)"></div>
+    <div class="fld"><label style="font-size:11px">New Portal Score</label><input type="number" name="${id}_np" placeholder="0–100" min="0" max="100" class="mono"></div>
+    <div class="fld"><label style="font-size:11px">Old Portal Score</label><input type="number" name="${id}_op" placeholder="0–100" min="0" max="100" class="mono"></div>
+    <div class="fld"><label style="font-size:11px">Correct Score</label><input type="number" name="${id}_correct" placeholder="0–100" min="0" max="100" class="mono" style="border-color:var(--g)"></div>
+    <div class="fld"><label style="font-size:11px">Semester</label>
+      <select name="${id}_sem">
+        <option value="">—</option>
+        <option value="S1">1st Sem</option>
+        <option value="S2">2nd Sem</option>
+      </select>
+    </div>
+    <button type="button" class="del-btn" onclick="document.getElementById('sirow-${id}').remove()">✕</button>`;
+  // make it responsive on small screens
+  wrap.style.cssText += ';flex-wrap:wrap';
+  document.getElementById('score-issue-rows').appendChild(wrap);
+}
+
+// seed one row on load
+addScoreIssueRow();
+// ═══════════════════════════════════════════════════════
+function onLevelChange() {
+  const lv = document.getElementById('levelSel').value;
+  const prefilled = lv === '100' || lv === '200';
+
+  // S1
+  document.getElementById('s1-prefilled').className = prefilled ? '' : 'course-hidden';
+  document.getElementById('s1-free').className       = prefilled ? 'course-hidden' : '';
+  // S2
+  document.getElementById('s2-prefilled').className = prefilled ? '' : 'course-hidden';
+  document.getElementById('s2-free').className       = prefilled ? 'course-hidden' : '';
+
+  if (lv === '100') {
+    buildRows('s1-tbody', '100-s1');
+    buildRows('s2-tbody', '100-s2');
+  } else if (lv === '200') {
+    buildRows('s1-tbody', '200-s1');
+    buildRows('s2-tbody', '200-s2');
+  }
+
+  // Seed two free rows for 300/400 if container empty
+  if (!prefilled) {
+    if (!document.getElementById('s1-free-rows').children.length) { addFreeRow('s1-free-rows','s1'); addFreeRow('s1-free-rows','s1'); }
+    if (!document.getElementById('s2-free-rows').children.length) { addFreeRow('s2-free-rows','s2'); addFreeRow('s2-free-rows','s2'); }
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  PROGRESS RING
+// ═══════════════════════════════════════════════════════
+function updateProgress() {
+  const req = document.querySelectorAll('#frm [required]');
+  let filled = 0;
+  req.forEach(el => {
+    if (el.type === 'checkbox') { if (el.checked) filled++; }
+    else if (el.value && el.value.trim()) filled++;
+  });
+  const pct = Math.round((filled / req.length) * 100);
+  document.getElementById('pctTxt').textContent = pct + '%';
+  // ring: stroke-dashoffset goes from 100 (empty) to 0 (full)
+  document.getElementById('progFill').style.strokeDashoffset = 100 - pct;
+}
+document.getElementById('frm').addEventListener('input', updateProgress);
+document.getElementById('frm').addEventListener('change', updateProgress);
+
+// ═══════════════════════════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════════════════════════
+document.getElementById('frm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Required fields check
+  let ok = true;
+  this.querySelectorAll('[required]').forEach(el => {
+    if (el.type === 'checkbox' && !el.checked) ok = false;
+    else if (el.type !== 'checkbox' && !el.value.trim()) ok = false;
+  });
+  if (!ok) {
+    alert('Please complete all required fields (marked with *) before submitting.');
+    return;
+  }
+
+  // Build payload
+  const payload = {};
+  new FormData(this).forEach((v, k) => payload[k] = v);
+  payload.submitted_at = new Date().toISOString();
+
+  // Generate reference code
+  const initials = (payload.full_name || 'STU').slice(0,3).toUpperCase();
+  const ts = Date.now().toString(36).toUpperCase().slice(-5);
+  const ref = `FUH-${initials}-${ts}`;
+
+  // ── YOUR GOOGLE APPS SCRIPT URL ──────────────────────────────
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSHC6WEEtutv4zDtz__S4uRd4sR3GWrPY9fqf8WHIK_LRaaCQem79Fk45g2Xqzvuxn/exec';
+
+  // Attach the reference code to the payload so it matches across all sheets
+  payload.ref_code = ref;
+
+  // Show a sending state on the button
+  const btn = document.querySelector('.sub-btn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors', // required for Apps Script web apps
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  .then(() => {
+    // Show success (no-cors means we can't read the response body, but if it didn't throw it sent)
+    document.getElementById('frm').style.display = 'none';
+    const done = document.getElementById('done');
+    done.style.display = 'block';
+    document.getElementById('refEl').textContent = ref;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+  .catch(err => {
+    btn.textContent = 'Submit My Verification →';
+    btn.disabled = false;
+    alert('Submission failed. Please check your internet connection and try again.\n\nError: ' + err.message);
+  });
+
+  return; // prevent the rest of the handler from running
+});
+</script>
+</body>
+</html>
